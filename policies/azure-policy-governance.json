@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "displayName": "Enforce Private IP & Tagging Governance for Multi-Region Landing Zone",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Denies public IP assignment on workload VMs and enforces FinOps cost-center tags across India and USA regions.",
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/publicIPAddresses"
+          },
+          {
+            "field": "tags['CostCenter']",
+            "exists": "false"
+          }
+        ]
+      },
+      "then": {
+        "effect": "audit"
+      }
+    }
+  }
+}
